@@ -199,16 +199,19 @@ footer {
     padding-bottom: 2rem;
   }
   #videos > .container-content {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
   }
   #videos > .container-content > div:first-child {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  #videos .videos-intro {
+    display: none;
   }
 }
 
 /* Very short windows (1280x720 and similar): trim a little more so the
-   Platform section and the Contact page still fit without scrolling. */
+   Platform, Contact and Videos pages still fit without scrolling. */
 @media (max-height: 740px) {
   #platform > .container-content {
     padding-top: 1rem;
@@ -240,6 +243,13 @@ footer {
   #hero > .container-content {
     padding-top: 1rem;
     padding-bottom: 1rem;
+  }
+  #videos > .container-content {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  #videos .featured-desc {
+    display: none;
   }
   #contact .contact-card {
     padding-top: 1.25rem;

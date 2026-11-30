@@ -2,15 +2,19 @@
 
 import { useState } from "react";
 import Modal from "@/components/Modal";
+import DemoRequestModal from "@/components/DemoRequestModal";
 import { VIDEOS, YOUTUBE_CHANNEL_URL, type Video } from "@/lib/videos";
 
-/** Still frame for a video: YouTube's own thumbnail, or the file's first frame. */
+/** Still frame for a video: YouTube's thumbnail, the file's poster, or its first frame. */
 function Thumbnail({ video }: { video: Video }) {
-  if (video.source.kind === "youtube") {
+  const { source } = video;
+  const still =
+    source.kind === "youtube" ? `https://i.ytimg.com/vi/${source.id}/maxresdefault.jpg` : source.poster;
+  if (still || source.kind === "youtube") {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={`https://i.ytimg.com/vi/${video.source.id}/maxresdefault.jpg`}
+        src={still}
         alt=""
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         loading="lazy"
@@ -19,7 +23,7 @@ function Thumbnail({ video }: { video: Video }) {
   }
   return (
     <video
-      src={`${video.source.src}#t=0.1`}
+      src={`${source.src}#t=0.1`}
       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
       muted
       playsInline
@@ -55,9 +59,30 @@ function Frame({ video, size }: { video: Video; size: "lg" | "sm" }) {
   );
 }
 
+/** The video's last slide says "book a demo"; this is the link that does it. */
+function BookDemoNote({ onBook, className = "" }: { onBook: () => void; className?: string }) {
+  return (
+    <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#E7E2D8] bg-[#FAFAF8] px-4 py-2.5 ${className}`}>
+      <p className="text-sm text-[#475569]">
+        <span className="font-semibold text-[#0F172A]">Ready to see it with your team?</span> Book a live demo.
+      </p>
+      <button onClick={onBook} className="btn-gold shrink-0 text-sm px-5 py-1.5 cursor-pointer">
+        Book a demo
+      </button>
+    </div>
+  );
+}
+
 /* ─── VIDEOS ─── */
 export default function Videos() {
   const [playing, setPlaying] = useState<Video | null>(null);
+  const [demoOpen, setDemoOpen] = useState(false);
+
+  // The player closes first, so the demo form never opens behind it.
+  const bookDemo = () => {
+    setPlaying(null);
+    setDemoOpen(true);
+  };
   const [featured, ...rest] = VIDEOS;
 
   return (
@@ -66,27 +91,30 @@ export default function Videos() {
         <div className="max-w-3xl mx-auto text-center mb-10">
           <div className="gold-divider mx-auto" />
           <h2 className="section-title text-[#0F172A] mb-3">Videos</h2>
-          <p className="text-base md:text-lg text-[#64748B] leading-relaxed">
+          <p className="videos-intro text-base md:text-lg text-[#64748B] leading-relaxed">
             See AuriLearn teaching, from a full class to short course previews.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Featured */}
-          <button
-            onClick={() => setPlaying(featured)}
-            className="group lg:col-span-7 text-left rounded-2xl bg-white border border-[#E7E2D8] p-3 transition-all hover:border-[var(--gold)] hover:shadow-[0_10px_40px_rgba(15,23,42,0.08)] cursor-pointer"
-            aria-label={`Play ${featured.title}`}
-          >
-            <Frame video={featured} size="lg" />
-            <span className="block px-2 pt-3 pb-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-hover)] mb-1">
-                {featured.tag}
+          <div className="group lg:col-span-7 flex flex-col rounded-2xl bg-white border border-[#E7E2D8] p-3 transition-all hover:border-[var(--gold)] hover:shadow-[0_10px_40px_rgba(15,23,42,0.08)]">
+            <button
+              onClick={() => setPlaying(featured)}
+              className="block text-left cursor-pointer"
+              aria-label={`Play ${featured.title}`}
+            >
+              <Frame video={featured} size="lg" />
+              <span className="block px-2 pt-3 pb-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-hover)] mb-1">
+                  {featured.tag}
+                </span>
+                <span className="block text-lg md:text-xl font-semibold text-[#0F172A] leading-snug">{featured.title}</span>
+                <span className="featured-desc block text-sm text-[#64748B] leading-relaxed mt-1">{featured.description}</span>
               </span>
-              <span className="block text-lg md:text-xl font-semibold text-[#0F172A] leading-snug">{featured.title}</span>
-              <span className="block text-sm text-[#64748B] leading-relaxed mt-1">{featured.description}</span>
-            </span>
-          </button>
+            </button>
+            {featured.bookDemo && <BookDemoNote onBook={bookDemo} className="mt-auto mx-2 mb-1" />}
+          </div>
 
           {/* The rest: the cards share the featured card's height */}
           <div className="lg:col-span-5 flex flex-col gap-4">
@@ -125,8 +153,11 @@ export default function Videos() {
         </div>
       </div>
 
+      <DemoRequestModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
+
       <Modal isOpen={playing !== null} onClose={() => setPlaying(null)} title={playing?.title} size="xl">
         {playing && (
+          <>
           <div className="aspect-video bg-[#0B1220] rounded-xl overflow-hidden border border-[#1E2D45]">
             {playing.source.kind === "youtube" ? (
               <iframe
@@ -138,11 +169,16 @@ export default function Videos() {
                 allowFullScreen
               />
             ) : (
-              <video src={playing.source.src} className="h-full w-full object-contain" controls autoPlay playsInline preload="metadata">
+              <video src={playing.source.src} poster={playing.source.poster} className="h-full w-full object-contain" controls autoPlay playsInline preload="metadata">
                 Your browser does not support the video tag.
               </video>
             )}
           </div>
+
+          {/* Video notes */}
+          <p className="mt-4 text-sm text-[#475569] leading-relaxed">{playing.description}</p>
+          {playing.bookDemo && <BookDemoNote onBook={bookDemo} className="mt-3" />}
+          </>
         )}
       </Modal>
     </section>
