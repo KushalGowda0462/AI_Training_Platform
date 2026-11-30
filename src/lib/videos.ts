@@ -17,16 +17,33 @@ export type Video = {
     tag: string;
     /** shown on the thumbnail, as m:ss */
     duration: string;
+    /** show a "Book a demo" link with this video, e.g. when it ends on a
+        book-a-demo slide that viewers cannot click */
+    bookDemo?: boolean;
     source:
         /** the ID in https://www.youtube.com/watch?v=<ID> */
         | { kind: "youtube"; id: string }
-        /** a file in /public; write spaces as %20 */
-        | { kind: "file"; src: string };
+        /** a file in /public; write spaces as %20. poster: a still to show
+            before it plays, when the video's own first frame is not a good one */
+        | { kind: "file"; src: string; poster?: string };
 };
 
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@Aurilearnai";
 
 export const VIDEOS: Video[] = [
+    {
+        id: "passive-to-active",
+        title: "Aurilearn - converts your Passive Content to Active, Interactive Personalized classes",
+        description: "How AuriLearn turns existing course material into live, interactive classes.",
+        tag: "Product overview",
+        duration: "2:54",
+        bookDemo: true,
+        source: {
+            kind: "file",
+            src: "/videos/aurilearn-passive-to-active.mp4",
+            poster: "/videos/aurilearn-passive-to-active.jpg",
+        },
+    },
     {
         id: "class-delivery",
         title: "AuriLearn class delivery experience",
