@@ -1,8 +1,8 @@
 /**
  * The videos shown on the /videos page.
  *
- * The first entry is the large featured video; the rest are listed beside
- * it in this order. To add a video, add an entry here — nothing else needs
+ * Shown as a two-column grid of equal cards, filled row by row: the first
+ * entry is top left, the second top right, and so on. To add a video, add an entry here — nothing else needs
  * changing. YouTube is preferred: the video streams from YouTube rather
  * than from our hosting, and new uploads to the channel can be added by ID.
  */
@@ -20,6 +20,8 @@ export type Video = {
     /** show a "Book a demo" link with this video, e.g. when it ends on a
         book-a-demo slide that viewers cannot click */
     bookDemo?: boolean;
+    /** job roles to list first in that demo form, in this order */
+    demoRolesFirst?: string[];
     source:
         /** the ID in https://www.youtube.com/watch?v=<ID> */
         | { kind: "youtube"; id: string }
@@ -32,25 +34,39 @@ export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@Aurilearnai";
 
 export const VIDEOS: Video[] = [
     {
-        id: "passive-to-active",
-        title: "Aurilearn - converts your Passive Content to Active, Interactive Personalized classes",
-        description: "How AuriLearn turns existing course material into live, interactive classes.",
-        tag: "Product overview",
-        duration: "2:54",
-        bookDemo: true,
-        source: {
-            kind: "file",
-            src: "/videos/aurilearn-passive-to-active.mp4",
-            poster: "/videos/aurilearn-passive-to-active.jpg",
-        },
-    },
-    {
-        id: "class-delivery",
-        title: "AuriLearn class delivery experience",
-        description: "A complete AuriLearn class, as a student experiences it.",
-        tag: "Class experience",
+        id: "instructor-agent",
+        title: "Instructor Agent Customer Experience Video",
+        description: "A complete class with the AI instructor agent, as a student experiences it.",
+        tag: "Instructor Agent",
         duration: "6:25",
         source: { kind: "youtube", id: "_BNz0LMvnMk" },
+    },
+    {
+        id: "passive-to-active",
+        title: "Aurilearn - converts your Passive Content to Active, Interactive Personalized classes",
+        description: "How AuriLearn turns the course material already in your LMS into live, interactive classes.",
+        tag: "LMS",
+        duration: "2:54",
+        bookDemo: true,
+        // HR and procurement buy for the LMS, so their roles lead the demo form
+        demoRolesFirst: ["HR / Talent & Learning", "Procurement / Vendor Management"],
+        source: { kind: "youtube", id: "eWYtWrdLBjk" },
+    },
+    {
+        id: "lab-agent",
+        title: "Lab Agent with Labs Customer Experience Video",
+        description: "A hands-on lab with the lab agent guiding the learner step by step.",
+        tag: "Lab Agent",
+        duration: "4:10",
+        source: { kind: "youtube", id: "q6ZS7q1lfGM" },
+    },
+    {
+        id: "demo",
+        title: "Come Experience Aurilearn Labs with Us",
+        description: "A short introduction to AuriLearn.",
+        tag: "Product demo",
+        duration: "1:25",
+        source: { kind: "file", src: "/Demo%20Video.mp4" },
     },
     {
         id: "gpu-infrastructure",
@@ -59,13 +75,5 @@ export const VIDEOS: Video[] = [
         tag: "Course preview",
         duration: "1:12",
         source: { kind: "youtube", id: "9JRlaYCPHZ8" },
-    },
-    {
-        id: "overcoming-obstacles",
-        title: "AuriLearn demo: Overcoming Obstacles",
-        description: "A short introduction to AuriLearn.",
-        tag: "Product demo",
-        duration: "1:25",
-        source: { kind: "file", src: "/Demo%20Video.mp4" },
     },
 ];

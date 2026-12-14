@@ -73,87 +73,84 @@ function BookDemoNote({ onBook, className = "" }: { onBook: () => void; classNam
   );
 }
 
+/** One video in the grid: still on top, then its label, title and note. */
+function VideoCard({ video, onPlay, onBook }: { video: Video; onPlay: () => void; onBook: () => void }) {
+  return (
+    <div className="group flex flex-col rounded-2xl bg-white border border-[#E7E2D8] p-3 transition-all hover:border-[var(--gold)] hover:shadow-[0_10px_40px_rgba(15,23,42,0.08)]">
+      <button onClick={onPlay} className="block cursor-pointer" aria-label={`Play ${video.title}`}>
+        <Frame video={video} size="lg" />
+      </button>
+      <div className="flex-1 flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-5 px-2 pt-3 pb-1">
+        <button onClick={onPlay} className="min-w-0 flex-1 self-start text-left cursor-pointer">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-hover)] mb-1">
+            {video.tag}
+          </span>
+          <span className="block text-base md:text-lg font-semibold text-[#0F172A] leading-snug">{video.title}</span>
+          <span className="block text-sm text-[#64748B] leading-relaxed mt-1">{video.description}</span>
+        </button>
+        {video.bookDemo && (
+          <button onClick={onBook} className="btn-gold shrink-0 self-start sm:self-end text-sm px-5 py-2 cursor-pointer">
+            Book a demo
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* ─── VIDEOS ─── */
 export default function Videos() {
   const [playing, setPlaying] = useState<Video | null>(null);
   const [demoOpen, setDemoOpen] = useState(false);
+  const [demoRoles, setDemoRoles] = useState<string[]>([]);
 
   // The player closes first, so the demo form never opens behind it.
-  const bookDemo = () => {
+  const bookDemo = (video: Video) => {
     setPlaying(null);
+    setDemoRoles(video.demoRolesFirst ?? []);
     setDemoOpen(true);
   };
-  const [featured, ...rest] = VIDEOS;
 
   return (
     <section id="videos" className="snap-section bg-[#FAFAF8] border-t border-[#E7E2D8]">
-      <div className="container-content w-full py-14">
-        <div className="max-w-3xl mx-auto text-center mb-10">
+      <div className="container-content w-full py-10 lg:py-12">
+        <div className="max-w-3xl mx-auto text-center mb-8">
           <div className="gold-divider mx-auto" />
           <h2 className="section-title text-[#0F172A] mb-3">Videos</h2>
           <p className="videos-intro text-base md:text-lg text-[#64748B] leading-relaxed">
-            See AuriLearn teaching, from a full class to short course previews.
+            See AuriLearn at work: the instructor agent, the lab agent and your LMS content.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Featured */}
-          <div className="group lg:col-span-7 flex flex-col rounded-2xl bg-white border border-[#E7E2D8] p-3 transition-all hover:border-[var(--gold)] hover:shadow-[0_10px_40px_rgba(15,23,42,0.08)]">
-            <button
-              onClick={() => setPlaying(featured)}
-              className="block text-left cursor-pointer"
-              aria-label={`Play ${featured.title}`}
-            >
-              <Frame video={featured} size="lg" />
-              <span className="block px-2 pt-3 pb-1">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-hover)] mb-1">
-                  {featured.tag}
-                </span>
-                <span className="block text-lg md:text-xl font-semibold text-[#0F172A] leading-snug">{featured.title}</span>
-                <span className="featured-desc block text-sm text-[#64748B] leading-relaxed mt-1">{featured.description}</span>
-              </span>
-            </button>
-            {featured.bookDemo && <BookDemoNote onBook={bookDemo} className="mt-auto mx-2 mb-1" />}
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-[1200px] mx-auto">
+          {VIDEOS.map((video) => (
+            <VideoCard key={video.id} video={video} onPlay={() => setPlaying(video)} onBook={() => bookDemo(video)} />
+          ))}
 
-          {/* The rest: the cards share the featured card's height */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            {rest.map((video) => (
-              <button
-                key={video.id}
-                onClick={() => setPlaying(video)}
-                className="group lg:flex-1 text-left rounded-2xl bg-white border border-[#E7E2D8] p-3 flex gap-4 items-center transition-all hover:border-[var(--gold)] hover:shadow-[0_10px_40px_rgba(15,23,42,0.08)] cursor-pointer"
-                aria-label={`Play ${video.title}`}
-              >
-                <span className="w-[52%] shrink-0">
-                  <Frame video={video} size="sm" />
-                </span>
-                <span className="min-w-0 pr-1">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-hover)] mb-1">
-                    {video.tag}
-                  </span>
-                  <span className="block font-semibold text-[#0F172A] leading-snug">{video.title}</span>
-                  <span className="block text-[13px] text-[#64748B] leading-snug mt-1">{video.description}</span>
-                </span>
-              </button>
-            ))}
-
-            <a
-              href={YOUTUBE_CHANNEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 self-start px-1 pt-1 text-sm font-semibold text-[#0F172A] hover:text-[var(--gold-hover)] transition-colors"
-            >
-              More on our YouTube channel
-              <svg className="text-[var(--gold-hover)] transition-transform group-hover:translate-x-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {/* Fills the grid's last cell, the same size as a video */}
+          <a
+            href={YOUTUBE_CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-[#D9CFBC] bg-white/60 p-8 text-center transition-all hover:border-[var(--gold)] hover:bg-white hover:shadow-[0_10px_40px_rgba(15,23,42,0.08)]"
+          >
+            <span className="w-14 h-14 rounded-full bg-[#F3EEE2] flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 6l10 6-10 6V6z" fill="var(--gold-hover)" />
+              </svg>
+            </span>
+            <span className="block text-base md:text-lg font-semibold text-[#0F172A]">More on our YouTube channel</span>
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--gold-hover)]">
+              Visit the channel
+              <svg className="transition-transform group-hover:translate-x-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-            </a>
-          </div>
+            </span>
+          </a>
         </div>
       </div>
 
-      <DemoRequestModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
+      <DemoRequestModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} rolesFirst={demoRoles} />
 
       <Modal isOpen={playing !== null} onClose={() => setPlaying(null)} title={playing?.title} size="xl">
         {playing && (
@@ -177,7 +174,7 @@ export default function Videos() {
 
           {/* Video notes */}
           <p className="mt-4 text-sm text-[#475569] leading-relaxed">{playing.description}</p>
-          {playing.bookDemo && <BookDemoNote onBook={bookDemo} className="mt-3" />}
+          {playing.bookDemo && <BookDemoNote onBook={() => bookDemo(playing)} className="mt-3" />}
           </>
         )}
       </Modal>

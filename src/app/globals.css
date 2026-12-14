@@ -22,6 +22,15 @@ html {
   scroll-snap-type: y proximity;
 }
 
+/* Safari only (font: -apple-system-body is WebKit's): its snapping pulls every
+   arrow-key and Page Down step back to where it started, so the keyboard
+   cannot scroll the page. Scrolling freely there beats snapping. */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  html {
+    scroll-snap-type: none;
+  }
+}
+
 body {
   font-family: 'Inter', system-ui, sans-serif;
   background-color: #FAFAF8;
@@ -145,7 +154,7 @@ footer {
   position: relative;
 }
 
-/* The "Watch a Student Use AuriLearn" panel at the foot of the Platform page.
+/* The "See the Aurilearn Experience" panel at the foot of the Platform page.
    The Platform content above it fills one screen, so this panel stays out
    of view when the page opens, and fills its own screen when you
    scroll down to it. */
@@ -247,9 +256,6 @@ footer {
   #videos > .container-content {
     padding-top: 1rem;
     padding-bottom: 1rem;
-  }
-  #videos .featured-desc {
-    display: none;
   }
   #contact .contact-card {
     padding-top: 1.25rem;
@@ -436,4 +442,65 @@ footer {
   .animate-marquee {
     animation-play-state: paused;
   }
+}
+/* Legal pages (Privacy Policy, Cookie Policy) */
+.policy h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 2.25rem 0 0.75rem;
+}
+.policy h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 1.5rem 0 0.5rem;
+}
+.policy p,
+.policy li {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: #475569;
+}
+.policy p + p {
+  margin-top: 0.75rem;
+}
+.policy ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+.policy a {
+  color: #0f172a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.policy a:hover {
+  color: var(--gold-hover);
+}
+.policy table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 0.5rem;
+  font-size: 0.875rem;
+  background: #fff;
+  border: 1px solid #e7e2d8;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.policy th,
+.policy td {
+  text-align: left;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid #f1ece2;
+  color: #475569;
+  vertical-align: top;
+}
+.policy th {
+  background: #f3eee2;
+  color: #0f172a;
+  font-weight: 600;
+}
+.policy .table-wrap {
+  overflow-x: auto;
 }

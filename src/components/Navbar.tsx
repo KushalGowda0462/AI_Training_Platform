@@ -47,6 +47,7 @@ export default function Navbar() {
     ))[] = [
         { kind: "page", href: "/about", label: "About" },
         { kind: "page", href: "/platform", label: "Platform" },
+        { kind: "page", href: "/use-cases", label: "Use Cases" },
         { kind: "demo", label: "Demo" },
         { kind: "page", href: "/security", label: "Security" },
         { kind: "page", href: "/videos", label: "Videos" },
@@ -81,7 +82,7 @@ export default function Navbar() {
                     </Link>
 
                     {/* Desktop Nav */}
-                    <nav className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+                    <nav className="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap absolute left-1/2 -translate-x-1/2">
                         {navLinks.map((l) =>
                             l.kind === "demo" ? (
                                 <button
@@ -104,8 +105,8 @@ export default function Navbar() {
                         )}
                     </nav>
 
-                    {/* CTAs */}
-                    <div className={`hidden md:flex items-center gap-3 transition-all duration-300 ${heroVisible ? "opacity-0 translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"}`}>
+                    {/* CTAs: hidden from 1024 to 1279px, where the menu needs the room (it has its own Demo link) */}
+                    <div className={`hidden md:flex lg:hidden xl:flex items-center gap-3 transition-all duration-300 ${heroVisible ? "opacity-0 translate-y-2 pointer-events-none" : "opacity-100 translate-y-0"}`}>
                         <button onClick={() => setDemoOpen(true)} className="btn-gold text-sm px-5 py-2 cursor-pointer">
                             Request Enterprise Demo
                         </button>
