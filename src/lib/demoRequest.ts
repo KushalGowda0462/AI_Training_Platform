@@ -11,6 +11,8 @@
  * cPanel deployment.
  */
 
+import { CONTACT_EMAIL } from "@/lib/contact";
+
 const DEFAULT_ENDPOINT = "/contact.php";
 
 const ENDPOINT =
@@ -23,7 +25,7 @@ export const isDemoFormConfigured = () => ENDPOINT.length > 0;
  * section already publishes — a mailto is readable by anyone, so there is
  * no reason to put a personal inbox in front of scrapers.
  */
-export const FALLBACK_CONTACT = "sales@aurilearn.ai";
+export const FALLBACK_CONTACT = CONTACT_EMAIL;
 
 export type DemoRequest = {
     firstName: string;

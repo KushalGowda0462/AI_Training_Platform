@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/PolicyPage";
+import CookieSettingsLink from "@/components/CookieSettingsLink";
+import { COMPANY_LOCATION, COMPANY_NAME, GRIEVANCE_OFFICER, PRIVACY_EMAIL, REGISTERED_ADDRESS } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Privacy Policy | AURILEARN.AI" };
+
+/** A placeholder email shows as text; a real one becomes a mailto link. */
+function Email({ address }: { address: string }) {
+  return address.includes("@") ? <a href={`mailto:${address}`}>{address}</a> : <>{address}</>;
+}
 
 export default function PrivacyPolicyPage() {
   return (
     <PolicyPage title="Privacy Policy" updated="14 December 2026">
       <p>
-        This Privacy Policy explains how AURILEARN.AI Inc. (&ldquo;AuriLearn&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects and
-        uses personal information through aurilearn.ai (the &ldquo;site&rdquo;).
+        This Privacy Policy explains how {COMPANY_NAME}, {COMPANY_LOCATION} (&ldquo;AuriLearn&rdquo;, &ldquo;we&rdquo;,
+        &ldquo;us&rdquo;) collects and uses personal information through aurilearn.ai (the &ldquo;site&rdquo;).
+      </p>
+      <p>
+        We process personal information in line with the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of
+        2021), India&rsquo;s Digital Personal Data Protection Act, 2023 (&ldquo;DPDP Act&rdquo;) and, for visitors in the
+        European Economic Area and the United Kingdom, the General Data Protection Regulation (&ldquo;GDPR&rdquo;).
       </p>
 
       <h2>Information we collect</h2>
@@ -24,7 +36,7 @@ export default function PrivacyPolicyPage() {
       <h3>Information collected automatically</h3>
       <p>
         With your consent, we use Google Analytics and the Meta Pixel to learn how the site is used and how our ads perform.
-        See our <a href="/cookie-policy/">Cookie Policy</a> for details and to change your choice.
+        See our <a href="/cookie-policy/">Cookie Policy</a> for details.
       </p>
       <p>
         Like any website, our hosting provider&rsquo;s servers record technical information such as your IP address, browser
@@ -41,11 +53,15 @@ export default function PrivacyPolicyPage() {
       </ul>
       <p>We do not sell your personal information.</p>
 
-      <h2>Legal basis</h2>
+      <h2>Legal basis and consent</h2>
       <p>
-        Where data protection laws such as the GDPR apply, we process demo requests to take steps at your request, analytics
-        and marketing data on the basis of your consent, and server logs on the basis of our legitimate interest in keeping
-        the site secure.
+        We process demo requests to take steps at your request, analytics and marketing data on the basis of your consent,
+        and server logs on the basis of our legitimate interest in keeping the site secure, or on the equivalent grounds
+        under the laws that apply to you.
+      </p>
+      <p>
+        You can withdraw your consent at any time using the <CookieSettingsLink className="underline underline-offset-2 text-[#0F172A] hover:text-[var(--gold-hover)] cursor-pointer" /> link
+        in the footer. Withdrawing consent does not affect processing that took place before you withdrew it.
       </p>
 
       <h2>Who we share it with</h2>
@@ -72,8 +88,22 @@ export default function PrivacyPolicyPage() {
       <p>
         Depending on where you live, you may have the right to access, correct or delete your personal information, to object
         to or restrict how we use it, to receive a copy of it, and to withdraw your consent at any time. You may also complain
-        to your local data protection authority. To exercise these rights, contact us at the address below.
+        to your local data protection authority.
       </p>
+      <h3>Users in India</h3>
+      <p>Under the DPDP Act, you also have the right:</p>
+      <ul>
+        <li>to nominate another person to exercise your rights on your behalf in the event of your death or incapacity</li>
+        <li>
+          to have your grievances addressed by our Grievance Officer, and, if you are not satisfied with the response, to
+          complain to the Data Protection Board of India
+        </li>
+      </ul>
+      <p>
+        Users in India can request this notice in English or any Indian language listed in the Eighth Schedule to the
+        Constitution of India.
+      </p>
+      <p>To exercise any of these rights, contact us using the details below.</p>
 
       <h2>Children</h2>
       <p>The site is intended for businesses and is not directed at children.</p>
@@ -83,8 +113,22 @@ export default function PrivacyPolicyPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions about this policy or your information: <a href="mailto:contact@aurilearn.ai">contact@aurilearn.ai</a>.
+        {COMPANY_NAME}
+        <br />
+        {REGISTERED_ADDRESS}
+        <br />
+        {COMPANY_LOCATION}
       </p>
+      <p>
+        Privacy questions and requests: <Email address={PRIVACY_EMAIL} />
+      </p>
+      <h3>Grievance Officer</h3>
+      <p>
+        {GRIEVANCE_OFFICER}
+        <br />
+        Email: <Email address={PRIVACY_EMAIL} />
+      </p>
+      <p>We will resolve your grievance within 90 days of receiving it.</p>
     </PolicyPage>
   );
 }

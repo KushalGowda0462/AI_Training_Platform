@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/analytics";
 import { useState, FormEvent } from "react";
 import Modal from "@/components/Modal";
 import {
@@ -117,6 +118,7 @@ export default function DemoRequestModal({ isOpen, onClose, rolesFirst = [] }: P
     try {
       await submitDemoRequest(form, company);
       setStatus("sent");
+      trackLead("demo_form");
     } catch (err) {
       // Never show a thank-you we cannot stand behind.
       setStatus("error");

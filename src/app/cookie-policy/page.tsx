@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/PolicyPage";
 import CookieSettingsLink from "@/components/CookieSettingsLink";
+import { COMPANY_LOCATION, COMPANY_NAME } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Cookie Policy | AURILEARN.AI" };
 
 const COOKIES = [
-  { name: "aurilearn-consent", provider: "AURILEARN.AI", purpose: "Remembers your cookie choices (stored in your browser's local storage).", type: "Necessary", lasts: "6 months" },
+  { name: "aurilearn-consent", provider: "AuriLearn", purpose: "Remembers your cookie choices (stored in your browser's local storage).", type: "Necessary", lasts: "6 months" },
   { name: "_ga", provider: "Google Analytics", purpose: "Tells visits apart so we can count visitors.", type: "Analytics", lasts: "2 years" },
   { name: "_ga_TR313K7MP8", provider: "Google Analytics", purpose: "Keeps track of your session on this site.", type: "Analytics", lasts: "2 years" },
   { name: "_fbp", provider: "Meta (Facebook)", purpose: "Measures how our ads on Facebook and Instagram perform.", type: "Marketing", lasts: "90 days" },
@@ -15,7 +16,7 @@ export default function CookiePolicyPage() {
   return (
     <PolicyPage title="Cookie Policy" updated="14 December 2026">
       <p>
-        This Cookie Policy explains how AURILEARN.AI Inc. (&ldquo;AuriLearn&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) uses cookies and
+        This Cookie Policy explains how {COMPANY_NAME}, {COMPANY_LOCATION} (&ldquo;AuriLearn&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) uses cookies and
         similar technologies on aurilearn.ai. It should be read together with our <a href="/privacy-policy/">Privacy Policy</a>.
       </p>
 
