@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COMPANY_LOCATION, COMPANY_NAME } from "@/lib/legal";
 import CookieSettingsLink from "@/components/CookieSettingsLink";
 
 /** Company footer band, shown at the foot of every page (see layout.tsx). */
@@ -76,7 +77,7 @@ export default function Footer() {
 
         {/* Bottom copyright row */}
         <div className="border-t border-[#162035] pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[#334155] text-xs">© {new Date().getFullYear()} AURILEARN.AI Inc. All rights reserved.</p>
+          <p className="text-[#334155] text-xs">© {new Date().getFullYear()} {COMPANY_NAME}, {COMPANY_LOCATION}. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <Link href="/privacy-policy" className="text-xs text-[#334155] hover:text-[var(--gold)] transition-colors">Privacy Policy</Link>
             <Link href="/cookie-policy" className="text-xs text-[#334155] hover:text-[var(--gold)] transition-colors">Cookie Policy</Link>

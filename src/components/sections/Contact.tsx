@@ -1,4 +1,9 @@
-import { whatsappLink } from "@/lib/contact";
+"use client";
+
+import { useState } from "react";
+import DemoRequestModal from "@/components/DemoRequestModal";
+import { trackLead } from "@/lib/analytics";
+import { BOOKING_URL, CONTACT_EMAIL, whatsappLink } from "@/lib/contact";
 
 /**
  * Temporarily hidden pending security review. Set to true to restore the
@@ -8,6 +13,8 @@ const SHOW_WHATSAPP_BUTTON = false;
 
 /* ─── SECTION 8: FINAL CTA / CONTACT (full-screen snap, flex-col) ─── */
 export default function Contact() {
+  const [demoOpen, setDemoOpen] = useState(false);
+
   return (
     <section id="contact" className="flex-1 flex flex-col bg-[#FAFAF8]">
       <div className="container-content w-full flex-1 flex flex-col justify-center py-12">
@@ -18,6 +25,22 @@ export default function Contact() {
               <p className="text-[#475569] text-lg leading-relaxed">
                 Book a 30-minute discovery call with an AURILEARN.AI Customer Service Representative
               </p>
+              {/* A booking page when there is one; until then, the demo request form */}
+              {BOOKING_URL ? (
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackLead("booking")}
+                  className="btn-gold inline-block mt-5 text-sm px-6 py-2.5"
+                >
+                  Book a discovery call
+                </a>
+              ) : (
+                <button onClick={() => setDemoOpen(true)} className="btn-gold mt-5 text-sm px-6 py-2.5 cursor-pointer">
+                  Book a discovery call
+                </button>
+              )}
             </div>
 
             <div className="contact-card bg-white rounded-2xl p-8 text-center border border-[#E7E2D8] shadow-[0_10px_40px_rgba(15,23,42,0.06)]">
@@ -27,7 +50,8 @@ export default function Contact() {
 
               <div className="flex flex-col gap-6 items-center justify-center">
                 <a
-                  href="mailto:contact@aurilearn.ai"
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  onClick={() => trackLead("email")}
                   className="group flex flex-col items-center gap-3"
                 >
                   <div className="w-12 h-12 rounded-full bg-[var(--gold)]/10 border border-[var(--gold)]/30 flex items-center justify-center text-[var(--gold)] group-hover:scale-110 group-hover:bg-[var(--gold)]/20 transition-all duration-300">
@@ -37,7 +61,7 @@ export default function Contact() {
                     </svg>
                   </div>
                   <span className="text-xl sm:text-2xl font-800 text-[#0F172A] group-hover:text-[var(--gold-hover)] transition-colors">
-                    sales@aurilearn.ai
+                    {CONTACT_EMAIL}
                   </span>
                 </a>
 
@@ -70,6 +94,8 @@ export default function Contact() {
           </div>
         </div>
       </div>
+
+      <DemoRequestModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
     </section>
   );
 }
