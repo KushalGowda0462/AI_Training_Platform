@@ -25,11 +25,29 @@ const INITIAL_MESSAGES: Message[] = [
 const CANNED_REPLY =
   "This is a demo chatbot response. In the live product, Aurilearn would answer based on training content, product knowledge, and learning context.";
 
+const ASK_EVENT = "aurilearn:ask";
+
+/** Opens the chat with a question typed in, ready to send (used by the Use Cases page). */
+export function askAurilearn(question: string) {
+  window.dispatchEvent(new CustomEvent(ASK_EVENT, { detail: question }));
+}
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      setInput((e as CustomEvent<string>).detail);
+      setOpen(true);
+      setTimeout(() => inputRef.current?.focus(), 50);
+    };
+    window.addEventListener(ASK_EVENT, onAsk);
+    return () => window.removeEventListener(ASK_EVENT, onAsk);
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -123,6 +141,7 @@ export default function ChatWidget() {
           {/* Input */}
           <div className="px-3 py-3 border-t border-[#E7E2D8] bg-white shrink-0 flex gap-2">
             <input
+              ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}

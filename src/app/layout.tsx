@@ -4,9 +4,11 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import ChatWidget from "@/components/ChatWidget";
 import Footer from "@/components/Footer";
+import MetaPixel from "@/components/MetaPixel";
+import CookieConsent from "@/components/CookieConsent";
+import { CONSENT_KEY } from "@/lib/consent";
 
-const META_PIXEL_ID = "327793394379737";
-const GA_MEASUREMENT_ID = "G-WXT567CCDN";
+const GA_MEASUREMENT_ID = "G-TR313K7MP8";
 
 export const metadata: Metadata = {
   title: "AURILEARN.AI",
@@ -35,50 +37,48 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://www.googletagmanager.com" />
       </head>
       <body className="bg-[#FAFAF8] min-h-svh flex flex-col">
-        {/* Google tag (gtag.js) */}
+        {/* Google tag (gtag.js), in Consent Mode v2: nothing is stored until the
+            visitor accepts analytics in the cookie banner (see lib/consent.ts). */}
+        <Script id="google-consent-default" strategy="beforeInteractive">
+          {`
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  analytics_storage: 'denied', ad_storage: 'denied',
+  ad_user_data: 'denied', ad_personalization: 'denied',
+  wait_for_update: 500
+});
+try {
+  var c = JSON.parse(localStorage.getItem('${CONSENT_KEY}') || 'null');
+  if (c && (Date.now() - new Date(c.at).getTime()) / 864e5 < 182) {
+    gtag('consent', 'update', {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: c.marketing ? 'granted' : 'denied',
+      ad_user_data: c.marketing ? 'granted' : 'denied',
+      ad_personalization: c.marketing ? 'granted' : 'denied'
+    });
+  }
+} catch (e) {}
+          `}
+        </Script>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
         {/* End Google tag */}
-        {/* Meta Pixel Code */}
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '${META_PIXEL_ID}');
-fbq('track', 'PageView');
-          `}
-        </Script>
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            alt=""
-            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-          />
-        </noscript>
-        {/* End Meta Pixel Code */}
+        {/* Meta Pixel: loads only after marketing cookies are accepted */}
+        <MetaPixel />
         <Navbar />
         <main className="pt-20 flex-1 flex flex-col">{children}</main>
         <Footer />
         <ChatWidget />
+        <CookieConsent />
       </body>
     </html>
   );

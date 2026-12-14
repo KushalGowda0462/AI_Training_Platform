@@ -51,9 +51,12 @@ const JOB_ROLES = [
 type Props = {
   isOpen: boolean;
   onClose: () => void;
+  /** roles to list first, e.g. the buyers who care most about what the visitor was viewing */
+  rolesFirst?: string[];
 };
 
-export default function DemoRequestModal({ isOpen, onClose }: Props) {
+export default function DemoRequestModal({ isOpen, onClose, rolesFirst = [] }: Props) {
+  const roles = [...rolesFirst, ...JOB_ROLES.filter((r) => !rolesFirst.includes(r))];
   const [form, setForm] = useState<FormData>({
     firstName: "",
     lastName: "",
@@ -216,7 +219,7 @@ export default function DemoRequestModal({ isOpen, onClose }: Props) {
                 ${errors.jobRole ? "border-red-400 ring-2 ring-red-100" : "border-[#E7E2D8] hover:border-[#C8BFA8]"}`}
             >
               <option value="" disabled>Select your role…</option>
-              {JOB_ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+              {roles.map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
             {errors.jobRole && <p className="text-xs text-red-500 mt-0.5">{errors.jobRole}</p>}
 

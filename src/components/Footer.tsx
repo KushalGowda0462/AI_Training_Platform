@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookieSettingsLink from "@/components/CookieSettingsLink";
 
 /** Company footer band, shown at the foot of every page (see layout.tsx). */
 export default function Footer() {
@@ -29,6 +30,7 @@ export default function Footer() {
                 { label: "Analytics", href: "/security#analytics" },
                 { label: "Scalability", href: "/platform#scalability" },
                 { label: "Videos", href: "/videos" },
+                { label: "Use Cases", href: "/use-cases" },
               ].map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="text-xs text-[#475569] hover:text-[var(--gold)] transition-colors">{l.label}</Link>
@@ -76,9 +78,9 @@ export default function Footer() {
         <div className="border-t border-[#162035] pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-[#334155] text-xs">© {new Date().getFullYear()} AURILEARN.AI Inc. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            {["Privacy Policy", "Terms of Service", "Cookie Policy"].map((l) => (
-              <a key={l} href="#" className="text-xs text-[#334155] hover:text-[var(--gold)] transition-colors">{l}</a>
-            ))}
+            <Link href="/privacy-policy" className="text-xs text-[#334155] hover:text-[var(--gold)] transition-colors">Privacy Policy</Link>
+            <Link href="/cookie-policy" className="text-xs text-[#334155] hover:text-[var(--gold)] transition-colors">Cookie Policy</Link>
+            <CookieSettingsLink className="text-xs text-[#334155] hover:text-[var(--gold)] transition-colors cursor-pointer" />
           </div>
         </div>
       </div>

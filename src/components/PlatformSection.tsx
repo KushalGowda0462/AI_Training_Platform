@@ -751,7 +751,7 @@ export default function PlatformSection() {
                                 <path d="M8 5l11 7-11 7V5z" />
                             </svg>
                         </span>
-                        Watch a Student Use AuriLearn
+                        See the Aurilearn Experience
                         <svg className="text-[var(--gold-hover)] group-hover:translate-y-0.5 transition-transform" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M12 5v14M6 13l6 6 6-6" />
                         </svg>
@@ -759,7 +759,7 @@ export default function PlatformSection() {
                 </div>
             </div>
 
-            {/* ── Watch a Student Use AuriLearn: its own screen, so it stays out of view until you scroll to it ── */}
+            {/* ── See the Aurilearn Experience: its own screen, so it stays out of view until you scroll to it ── */}
             <div id="watch-a-student" className="platform-ad border-t border-[#E7E2D8]">
                 <div className="container-content w-full py-10">
                     <div className="max-w-4xl mx-auto w-full">
@@ -767,7 +767,7 @@ export default function PlatformSection() {
                         <div className="flex items-center justify-center gap-4 mb-6">
                             <span className="h-px w-12 sm:w-24 bg-gradient-to-r from-transparent to-[var(--gold)]" />
                             <h3 className="text-[1.375rem] md:text-[1.625rem] leading-tight font-normal tracking-tight text-[#0F172A] text-center">
-                                Watch a Student Use AuriLearn
+                                See the Aurilearn Experience
                             </h3>
                             <span className="h-px w-12 sm:w-24 bg-gradient-to-l from-transparent to-[var(--gold)]" />
                         </div>
